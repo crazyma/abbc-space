@@ -65,16 +65,16 @@ http_code() {
 verify() {
   local id="$1" code served
   code="$(http_code "$SITE_URL/")"
-  [ "$code" = "200" ] || { echo "  $SITE_URL/ 回 $code（要 200）"; return 1; }
+  [ "$code" = "200" ] || { echo "  $SITE_URL/ 回 ${code}（要 200）"; return 1; }
   echo "  $SITE_URL/ → 200"
   if remote "test -f '$REMOTE_DIR/releases/$id/release.txt'"; then
     served="$(curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "$SITE_URL/release.txt" || true)"
-    [ "$served" = "$id" ] || { echo "  release.txt 是「$served」（要 $id）"; return 1; }
+    [ "$served" = "$id" ] || { echo "  release.txt 是「${served}」（要 ${id}）"; return 1; }
     echo "  $SITE_URL/release.txt → $id"
   fi
   if remote "test -f '$REMOTE_DIR/releases/$id/robots.txt'"; then
     code="$(http_code "$SITE_URL/robots.txt")"
-    [ "$code" = "200" ] || { echo "  $SITE_URL/robots.txt 回 $code（要 200）"; return 1; }
+    [ "$code" = "200" ] || { echo "  $SITE_URL/robots.txt 回 ${code}（要 200）"; return 1; }
     echo "  $SITE_URL/robots.txt → 200"
   fi
 }
@@ -99,7 +99,7 @@ cmd_deploy() {
   sha="$(git rev-parse --short=7 HEAD)"
   ts="$(TZ=Asia/Taipei date +%Y%m%d-%H%M%S)"
   id="$ts-$sha"
-  log "release $id（$(git rev-parse --abbrev-ref HEAD)），目標 $SITE_URL"
+  log "release ${id}（$(git rev-parse --abbrev-ref HEAD)），目標 $SITE_URL"
 
   log "build"
   pnpm install --frozen-lockfile --silent
@@ -129,7 +129,7 @@ cmd_deploy() {
 
   log "清理舊版（保留 $KEEP 份）"
   cleanup
-  log "完成：$SITE_URL/ 是 $id（上一份：${prev:-無}）"
+  log "完成：$SITE_URL/ 是 ${id}（上一份：${prev:-無}）"
 }
 
 cmd_rollback() {
@@ -138,7 +138,7 @@ cmd_rollback() {
   if [ -z "$target" ]; then
     # current 之後（比較舊）的第一份
     target="$(list_releases | awk -v cur="$cur" 'found { print; exit } $0 == cur { found = 1 }')"
-    [ -n "$target" ] || die "找不到比 current（$cur）更舊的 release"
+    [ -n "$target" ] || die "找不到比 current（${cur}）更舊的 release"
   fi
   valid_id "$target" || die "release id 格式不對：$target"
   [ "$target" != "$cur" ] || die "current 已經是 $target"
@@ -150,7 +150,7 @@ cmd_rollback() {
     switch_to "$cur"
     die "回滾失敗"
   fi
-  log "完成：$SITE_URL/ 是 $target（$cur 保留在 releases/，要回去就 rollback $cur）"
+  log "完成：$SITE_URL/ 是 ${target}（$cur 保留在 releases/，要回去就 rollback ${cur}）"
 }
 
 cmd_list() {
