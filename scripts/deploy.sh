@@ -40,7 +40,7 @@ current_release() {
 
 # 由新到舊列出 release id（release id 開頭是時間，用名稱排序就是時間順序）
 list_releases() {
-  remote "ls -1 '$REMOTE_DIR/releases'" | grep -E "$ID_RE" | sort -r
+  remote "ls -1 '$REMOTE_DIR/releases'" | { grep -E "$ID_RE" || true; } | sort -r
 }
 
 # 原子切換 current（部署規格「靜態」§1.2 步驟 4：先建 current.tmp，再用 mv -T 取代）
@@ -80,12 +80,13 @@ verify() {
 }
 
 # 只留最新 KEEP 份，current 指向的那份不刪（§1.2 步驟 7）
+# （ssh 會在遠端重新解析參數，含 {} 的正規表示式不能當參數傳，所以寫在遠端腳本裡）
 cleanup() {
-  remote bash -s -- "$REMOTE_DIR" "$KEEP" "$ID_RE" <<'EOF'
+  remote bash -s -- "$REMOTE_DIR" "$KEEP" <<'EOF'
 set -euo pipefail
-dir="$1"; keep="$2"; re="$3"
+dir="$1"; keep="$2"
 cur="$(basename "$(readlink "$dir/current")")"
-ls -1 "$dir/releases" | grep -E "$re" | sort -r | tail -n +"$((keep + 1))" | while read -r id; do
+{ ls -1 "$dir/releases" | grep -E '^[0-9]{8}-[0-9]{6}-[0-9a-f]{7,40}$' || true; } | sort -r | tail -n +"$((keep + 1))" | while read -r id; do
   [ "$id" = "$cur" ] && continue
   rm -rf -- "$dir/releases/$id"
   echo "  刪除舊版 releases/$id"
@@ -128,7 +129,7 @@ cmd_deploy() {
   fi
 
   log "清理舊版（保留 $KEEP 份）"
-  cleanup
+  cleanup || die "清理失敗（新版已上線並驗證過，只是舊版沒刪；可以手動檢查 releases/）"
   log "完成：$SITE_URL/ 是 ${id}（上一份：${prev:-無}）"
 }
 
