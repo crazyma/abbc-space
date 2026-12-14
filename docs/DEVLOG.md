@@ -20,7 +20,7 @@
 - [x] 實際部署：`https://next.abbc-space.tw/` 回 200 顯示匯集頁，取代 W02 佔位頁；`/robots.txt`、`/release.txt` 驗證通過（2026-12-14）
 - [x] 測試：不帶參數的 rollback 連退兩份（最後退到佔位頁）、再往前時正確報錯、指定 id 切回最新；故意讓驗證失敗（404）時自動回滾到上一份；重複 deploy 時只留 3 份（2026-12-14）
 - [x] 修兩個部署腳本的坑：zh_TW locale 下 `$id（` 被當成變數名稱；ssh 會在遠端重新解析參數，含 `{7,40}` 的正規表示式被 brace expansion 拆開（2026-12-14）
-- [ ] batu 在 `~/.ssh/config` 加 `Host abbc-web`（`HostName` 填新機器 IP、`User abbc-deploy`），之後 `scripts/deploy.sh deploy` 不用再設 `DEPLOY_TARGET`
+- [x] 本機 `~/.ssh/config` 加上 `Host abbc-web`（`User abbc-deploy`；IP 只在本機），`scripts/deploy.sh list` 不設 `DEPLOY_TARGET` 也能連上（2026-12-14）
 - [ ] 回報給 WebDevOps（batu 轉達）
 
 ## ❓ 待決問題
