@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+
+// 掛在 abbc-space.tw 底下的子專案。靜態子專案放在本 repo（src/pages/<專案>/），動態專案各自一個 repo。
+const projects = [
+  { name: "Phobos", href: "/phobos", note: "棒球進階數據" },
+];
+---
+
+<Base title="abbc-space">
+  <h1>abbc-space</h1>
+  <p>batu 的多專案匯集站。</p>
+  <ul>
+    {
+      projects.map((p) => (
+        <li>
+          <a href={p.href}>{p.name}</a>：{p.note}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

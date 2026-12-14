@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Workspace/**/.env)",
+      "Read(~/Workspace/**/.env.local)",
+      "Read(~/Workspace/**/.env.production*)",
+      "Read(~/Workspace/**/.env.test)",
+      "Read(~/.ssh/id_ed25519)",
+      "Read(~/.ssh/id_rsa)",
+      "Bash(*sudo *)",
+      "Bash(git push*--force*)",
+      "Bash(git push* -f*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "python3 \"$HOME\"/Workspace/WebDevOps/.claude/hooks/push-gate.py",
+            "statusMessage": "push-gate：檢查 secret-scan 紀錄…"
+          },
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "python3 \"$HOME\"/Workspace/WebDevOps/.claude/hooks/git-flow-guard.py",
+            "statusMessage": "git-flow：檢查合併目標…"
+          }
+        ]
+      }
+    ]
+  }
+}
