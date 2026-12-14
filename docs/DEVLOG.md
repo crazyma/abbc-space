@@ -23,8 +23,11 @@
 - [x] 本機 `~/.ssh/config` 加上 `Host abbc-web`（`User abbc-deploy`；IP 只在本機），`scripts/deploy.sh list` 不設 `DEPLOY_TARGET` 也能連上（2026-12-14）
 - [ ] 回報給 WebDevOps（batu 轉達）
 
+## ✅ 其他已完成
+
+- [x] `robots.txt`：只有正式網域 `https://abbc-space.tw` 允許收錄並列出 sitemap；其他網域（`next` 測試網址）build 成 `Disallow: /`（batu 決定，2026-12-14）
+
 ## ❓ 待決問題
 
 - `.claude/settings.json` 的 hook（push-gate、git-flow-guard）要在本 repo **新開的 session** 才會載入；2026-12-14 建 repo 的 session 是手動照流程掃描。
 
-- `next.abbc-space.tw` 是測試網址，目前 `robots.txt` 是 `Allow: /`，搜尋引擎可能收錄測試站。要不要在非正式網域 build 時改成 `Disallow: /`？
