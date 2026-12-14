@@ -16,7 +16,7 @@ Blocked by: WebDevOps W02（`next.abbc-space.tw` 佔位頁＋部署規格「靜�
 - [x] 框架：Astro
 - [x] 匯集頁＋`robots.txt`（自己的 sitemap 與 `/phobos/sitemap.xml`）
 - [x] 部署腳本：本機 build → 新 release 目錄 → 原子切換 `current`；可重複執行；可回滾
-- [ ] `https://next.abbc-space.tw/` 回 200，顯示匯集頁（取代佔位頁）
+- [x] `https://next.abbc-space.tw/` 回 200，顯示匯集頁（取代佔位頁）— 2026-12-14
 
 ## 完成後回報給 WebDevOps
 
