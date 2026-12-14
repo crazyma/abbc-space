@@ -1,0 +1,15 @@
+# build 產物與依賴
+dist/
+.astro/
+node_modules/
+
+# 秘密（docs/07：任何 repo 都不能出現）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 本機
+.DS_Store
+.claude/settings.local.json
