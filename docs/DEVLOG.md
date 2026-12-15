@@ -27,6 +27,8 @@
 
 - [x] `robots.txt`：只有正式網域 `https://abbc-space.tw` 允許收錄並列出 sitemap；其他網域（`next` 測試網址）build 成 `Disallow: /`（batu 決定，2026-12-14）
 
+- [x] 部署腳本依部署規格 `bcc4ac6`（WebDevOps `docs/08` §0）更新：切換前寫 `releases/.previous`；不帶參數的 rollback 切到 `.previous`，沒有就報錯中止；清理保留最新 3 份＋`current`＋上一版。在 `next` 實測：沒有 `.previous` 時 rollback 報錯、連跑兩次 rollback 會切過去再切回來、上一版不在最新 3 份時仍保留（共 4 份）、驗證失敗自動回滾且 `.previous` 恢復原狀（2026-12-15）
+
 ## ❓ 待決問題
 
 - `.claude/settings.json` 的 hook（push-gate、git-flow-guard）要在本 repo **新開的 session** 才會載入；2026-12-14 建 repo 的 session 是手動照流程掃描。
