@@ -48,8 +48,8 @@
 ## 部署
 
 ```bash
-scripts/deploy.sh deploy             # build 目前的 HEAD → 上傳新 release → 原子切換 current → 驗證（失敗自動回滾）→ 只留 3 份
-scripts/deploy.sh rollback [<id>]    # 切回上一份（或指定 release），不重新 build
+scripts/deploy.sh deploy             # build 目前的 HEAD → 上傳新 release → 原子切換 current → 驗證（失敗自動回滾）→ 清理（保留最新 3 份＋current＋上一版）
+scripts/deploy.sh rollback [<id>]    # 切回上一版（releases/.previous）或指定 release，不重新 build；沒有上一版就報錯
 scripts/deploy.sh list               # 列出機器上的 release
 ```
 
