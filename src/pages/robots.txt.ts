@@ -2,7 +2,8 @@ import type { APIRoute } from "astro";
 
 // 整個網域只有一份 robots.txt，由主站提供（部署規格「靜態」§1.1）。
 // 正式網域：允許收錄，列出主站自己的 sitemap 與動態子專案的 sitemap。
-// 其他網域（例如測試網址 next.abbc-space.tw）：全部禁止，避免測試站被搜尋引擎收錄（batu 2026-12-14 決定）。
+// 其他網域：全部禁止，避免非正式的 build 被搜尋引擎收錄（batu 2026-12-14 決定）。
+// next.abbc-space.tw 和正式網域讀同一份產物；W06 之後 next 的 /robots.txt 由 Caddy 固定回 Disallow。
 const PRODUCTION_ORIGIN = "https://abbc-space.tw";
 const SITEMAPS = ["/sitemap-index.xml", "/phobos/sitemap.xml"];
 

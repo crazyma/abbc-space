@@ -55,7 +55,7 @@ scripts/deploy.sh list               # 列出機器上的 release
 
 - 工作目錄要是乾淨的（release id 是 `<台灣時間>-<短 sha>`，要對得上 commit）。
 - SSH 目標預設是 `~/.ssh/config` 的 `Host abbc-web`（`User abbc-deploy`）；可以用 `DEPLOY_TARGET` 覆寫。
-- 目前只部署到測試網址 `https://next.abbc-space.tw`。**正式網域 `abbc-space.tw` 還在舊機器，切換（WebDevOps 的 W06）前不要對它部署**。切換後用 `SITE_URL=https://abbc-space.tw scripts/deploy.sh deploy`。
+- 部署目標是正式網域 `https://abbc-space.tw`（`SITE_URL` 預設值；2026-12-15 W06 切換到新機器）。`next.abbc-space.tw` 讀同一份產物，`/robots.txt` 由 Caddy 固定回 `Disallow`，不用另外部署。
 - 新增靜態子路徑：在 `src/pages/` 加資料夾即可，不用改 Caddy。
 
 ## 秘密（public repo）
