@@ -1,6 +1,6 @@
 # 01 — 主站匯集頁部署到 `next.abbc-space.tw`（WebDevOps 稱 A1）
 
-Status: ready-for-agent
+Status: done
 Blocked by: WebDevOps W02（`next.abbc-space.tw` 佔位頁＋部署規格「靜態」章節）— 2026-12-14 已完成
 
 ## 範圍
@@ -23,3 +23,5 @@ Blocked by: WebDevOps W02（`next.abbc-space.tw` 佔位頁＋部署規格「靜�
 repo 網址、框架、部署與回滾指令；部署規格不清楚的地方；需要伺服器層配合的事。
 
 ## Comments
+
+- 2026-12-15：完成。next 驗收後回報 WebDevOps；W06 正式網域上線，`https://abbc-space.tw/` 的 release 是 `20261215-151523-2fc1f0e`。
