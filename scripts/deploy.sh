@@ -14,12 +14,12 @@
 # 環境變數：
 #   DEPLOY_TARGET  SSH 目標，預設 abbc-web（~/.ssh/config 的 Host 別名，User 是 abbc-deploy）。
 #                  IP 不寫進 repo（public repo 規則）。
-#   SITE_URL       網址的 origin，build 與驗證都用它。預設 https://next.abbc-space.tw；
-#                  正式網域切換後用 https://abbc-space.tw。
+#   SITE_URL       網址的 origin，build 與驗證都用它。預設正式網域 https://abbc-space.tw（W06 之後）。
+#                  next.abbc-space.tw 和正式網域讀同一份產物，不需要另外部署。
 set -euo pipefail
 
 DEPLOY_TARGET="${DEPLOY_TARGET:-abbc-web}"
-SITE_URL="${SITE_URL:-https://next.abbc-space.tw}"
+SITE_URL="${SITE_URL:-https://abbc-space.tw}"
 SITE_URL="${SITE_URL%/}"
 REMOTE_DIR="/srv/abbc-space"
 KEEP=3

@@ -5,7 +5,7 @@
 
 ---
 
-## ▶️ 進行中：票 01（A1）匯集頁部署到 `next.abbc-space.tw`
+## ✅ 票 01（A1）完成：匯集頁部署到 `next.abbc-space.tw`
 
 > 來源：WebDevOps 交辦說明 `.scratch/multi-project-migration/briefs/abbc-space.md`（A1）。Blocked by WebDevOps W02（2026-12-14 已完成）。
 > 票：`.scratch/hub-page/issues/01-hub-page-deploy.md`。
@@ -21,15 +21,21 @@
 - [x] 測試：不帶參數的 rollback 連退兩份（最後退到佔位頁）、再往前時正確報錯、指定 id 切回最新；故意讓驗證失敗（404）時自動回滾到上一份；重複 deploy 時只留 3 份（2026-12-14）
 - [x] 修兩個部署腳本的坑：zh_TW locale 下 `$id（` 被當成變數名稱；ssh 會在遠端重新解析參數，含 `{7,40}` 的正規表示式被 brace expansion 拆開（2026-12-14）
 - [x] 本機 `~/.ssh/config` 加上 `Host abbc-web`（`User abbc-deploy`；IP 只在本機），`scripts/deploy.sh list` 不設 `DEPLOY_TARGET` 也能連上（2026-12-14）
-- [ ] 回報給 WebDevOps（batu 轉達）
+- [x] 回報給 WebDevOps（batu 轉達），WebDevOps 驗收完成（2026-12-15）
 
 ## ✅ 其他已完成
 
 - [x] `robots.txt`：只有正式網域 `https://abbc-space.tw` 允許收錄並列出 sitemap；其他網域（`next` 測試網址）build 成 `Disallow: /`（batu 決定，2026-12-14）
-
+- [x] 確認 `.claude/settings.json` 的 hook（push-gate、git-flow-guard）已生效：2026-12-14 本 repo 的 session 在寫入掃描 PASS 紀錄前 push，被 push-gate 擋下（2026-12-15 記錄）
 - [x] 部署腳本依部署規格 `bcc4ac6`（WebDevOps `docs/08` §0）更新：切換前寫 `releases/.previous`；不帶參數的 rollback 切到 `.previous`，沒有就報錯中止；清理保留最新 3 份＋`current`＋上一版。在 `next` 實測：沒有 `.previous` 時 rollback 報錯、連跑兩次 rollback 會切過去再切回來、上一版不在最新 3 份時仍保留（共 4 份）、驗證失敗自動回滾且 `.previous` 恢復原狀（2026-12-15）
+
+## ✅ W06：正式網域上線（2026-12-15）
+
+- [x] WebDevOps 通知正式網域憑證好了；確認本機 `https://abbc-space.tw/` 回 200 後，從 `main`（`2fc1f0e`）執行 `SITE_URL=https://abbc-space.tw scripts/deploy.sh deploy` → release `20261215-151523-2fc1f0e`（2026-12-15）
+- [x] 驗證：正式網域與 next 的 `release.txt` 都是新 id；`https://abbc-space.tw/robots.txt` Allow 並列出 `/sitemap-index.xml`、`/phobos/sitemap.xml`；next 的 `robots.txt` 由 Caddy 固定回 Disallow；`www` 301 到正式網域；`/phobos`、`/phobos/sitemap.xml` 200；canonical 是 `https://abbc-space.tw/`。已回報 WebDevOps（2026-12-15）
+- [x] `deploy.sh` 與 `astro.config.mjs` 的 `SITE_URL` 預設值改成 `https://abbc-space.tw`；CLAUDE.md 部署段落更新（2026-12-15）
 
 ## ❓ 待決問題
 
-- `.claude/settings.json` 的 hook（push-gate、git-flow-guard）要在本 repo **新開的 session** 才會載入；2026-12-14 建 repo 的 session 是手動照流程掃描。
+（目前沒有）
 
