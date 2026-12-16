@@ -48,6 +48,14 @@
 - 規格補充（`docs/08` §1.8）：Caddy 只讀產物根目錄的 `404.html`，子路徑自己的 404 頁不會被用到；404 頁會出現在任何路徑底下，引用的資源要用絕對路徑或 inline
 - 備註：`handle_errors` 的回應沒有壓縮（404 頁 4680B）。要壓縮的話由 WebDevOps 在 `handle_errors` 裡加 `encode`，不急
 
+## 🚧 新首頁（ABBC Space 設計）
+
+> 來源：batu 在 claude.ai 上做的 artifact「ABBC Space」。branch `feat/home-page`。
+
+- [x] 搬進 `src/pages/index.astro`；第一張「已上線」卡片從 AI Playground（claude.ai 私人 artifact，訪客打不開）改成 Phobos，連到 `/phobos`（batu 決定）；不套 `Base.astro`（全版設計），inline style 整理成 class（2026-12-16）
+- [x] 保留 canonical、description、sitemap link；本機 build／preview 確認：sitemap 只有 `/`，桌面版畫面與原稿一致（2026-12-16）
+- [ ] batu 併進 `main` 並部署到正式網域
+
 ## ❓ 待決問題
 
 （目前沒有）
