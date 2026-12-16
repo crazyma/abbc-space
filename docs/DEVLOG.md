@@ -60,6 +60,16 @@
 
 - [x] 根目錄 `drafts/` 放 batu 的靜態網頁手稿：加進 `.gitignore`；不在 `src/pages/`、`public/` 底下，所以不會被 build 進 `dist/`、也不會部署；ignore 的檔案不影響 `deploy.sh` 的「工作目錄乾淨」檢查。CLAUDE.md 目錄表補上說明（2026-12-16）
 
+## 🚧 AI 應用 Portfolio（`/ai-portfolio/`）
+
+> 來源：batu 在 claude.ai 做的 artifact「我的 AI 實作打線 · 台灣隊」＋手稿 `drafts/ai_portfolio/ai_portfolio.md`（文案與截圖）。branch `feat/ai-portfolio`。
+
+- [x] 新頁 `src/pages/ai-portfolio/index.astro`：沿用台灣隊版的版面與配色（batu 指定，與首頁同一組顏色），文案換成手稿的 6 個作品；左上加「ABBC Space」連回首頁（2026-12-16）
+- [x] 拿掉 hero 的「看作品」按鈕、標籤 chips 和作品目錄（batu 截圖指定）（2026-12-16）
+- [x] 圖片框支援多張圖左右翻頁（scroll-snap，按鈕、圓點、觸控滑動、鍵盤左右鍵）；點圖開大圖；截圖放 `src/assets/ai-portfolio/`，用 `astro:assets` 轉成 webp（2026-12-16）
+- [x] 本機 build／preview 確認：sitemap 多了 `/ai-portfolio/`；桌面與 390px 寬畫面正常；輪播的按鈕、圓點、停用狀態正確（2026-12-16）
+- [x] public repo 個資：`scoreboard-4` 裡的投手姓名（兩處）用色塊遮掉（batu 決定）；隊名、背號保留（2026-12-16）
+
 ## ❓ 待決問題
 
 （目前沒有）
