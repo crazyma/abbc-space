@@ -88,6 +88,12 @@
 
 - [x] batu 併進 `main`（`fbf1eec`）並部署 → release `20261216-230708-fbf1eec`。驗證：正式網域 `/`、`/ai-portfolio/` 200（`/ai-portfolio` 308 到有斜線的網址）；首頁有連到 `/ai-portfolio/`；title／canonical 正確；webp 截圖 200；sitemap 有 `/` 和 `/ai-portfolio/`；`/phobos` 200；未知路徑 404；next 的 `release.txt` 也是新 id（2026-12-16）
 
+## ✅ AI Portfolio：回首頁的指引（2026-12-16）
+
+> batu：作品頁應該要有回首頁的指引。branch `feat/portfolio-back-home`。
+
+- [x] 頁首右上加「← 回首頁」按鈕（左上的「ABBC Space」本來就連回首頁，但不明顯）；頁尾加「← 回到 ABBC Space 首頁」。桌面與 390px 寬截圖確認（2026-12-16）
+
 ## ❓ 待決問題
 
 （目前沒有）
