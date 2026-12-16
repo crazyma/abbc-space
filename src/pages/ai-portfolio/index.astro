@@ -1,0 +1,616 @@
+---
+// AI 應用 Portfolio（原稿：batu 在 claude.ai 做的 artifact「我的 AI 實作打線 · 台灣隊」；文案：drafts/ai_portfolio/ai_portfolio.md）。
+// 和原稿的差異（batu 2026-12-16 指定）：拿掉 hero 的「看作品」按鈕、標籤 chips 和作品目錄；圖片框可以放多張圖、左右翻頁。
+// 不套 Base.astro：全版設計，Base 的 body 樣式（max-width、padding）會打架；canonical／description／sitemap 直接寫在這裡。
+import type { ImageMetadata } from "astro";
+import { Image, getImage } from "astro:assets";
+
+import profile1 from "../../assets/ai-portfolio/profile-1.png";
+import profile2 from "../../assets/ai-portfolio/profile-2.png";
+import profile3 from "../../assets/ai-portfolio/profile-3.png";
+import playerNews1 from "../../assets/ai-portfolio/player-new-1.png";
+import phobos1 from "../../assets/ai-portfolio/phobos-1.png";
+import phobos2 from "../../assets/ai-portfolio/phobos-2.png";
+import scoreboard1 from "../../assets/ai-portfolio/scoreboard-1.png";
+import scoreboard2 from "../../assets/ai-portfolio/scoreboard-2.png";
+import scoreboard3 from "../../assets/ai-portfolio/scoreboard-3.png";
+import scoreboard4 from "../../assets/ai-portfolio/scoreboard-4.png";
+
+const title = "AI 應用開發 Portfolio";
+const description = "嘗試使用 Claude 進行主要開發，並配合其他服務，例如 Google、Gemini、LINE 所開發的大大小小作品集工具。";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+type Shot = { src: ImageMetadata; alt: string };
+type Fact = { k: string; v: string; href?: string };
+type Project = {
+  label: string;
+  name: string;
+  desc: string;
+  facts: Fact[];
+  shots?: Shot[];
+  art?: "swing" | "linebot";
+};
+
+const projects: Project[] = [
+  {
+    label: "CLAUDE SKILL",
+    name: "Baseball Player Profile Creator",
+    desc: "說出球員名字，它就會依序爬梳 Baseball-Reference、FanGraphs、野球革命和維基百科，整理成一篇結構完整的中文球員筆記，最後存進我的 Obsidian 球員資料庫。",
+    facts: [
+      { k: "AI 工具", v: "Claude Skill：mlb-player-profile / cpbl-player-profile" },
+      { k: "資料來源", v: "Baseball-Reference、FanGraphs、Baseball Savant、野球革命、維基百科、棒球維基百科" },
+      { k: "產出", v: "本機 Obsidian 的 Markdown 筆記" },
+    ],
+    shots: [
+      { src: profile1, alt: "Bobby Witt Jr. 球員筆記：摘要與基本資料表" },
+      { src: profile2, alt: "Bobby Witt Jr. 球員筆記：逐年年表" },
+      { src: profile3, alt: "Bobby Witt Jr. 球員筆記：基礎與進階數據表" },
+    ],
+  },
+  {
+    label: "CLAUDE 排程",
+    name: "旅外選手新聞追蹤器",
+    desc: "每天自動搜尋國內外的旅外選手消息，包含美日韓職棒選手的簽約、升遷和表現，也涵蓋聯盟的重大事件，例如封館消息，甚至是國內青棒好球員的動態，整理成一份晨間簡報。",
+    facts: [
+      { k: "AI 工具", v: "Claude 排程功能" },
+      { k: "頻率", v: "每天一份" },
+      { k: "範圍", v: "美日韓旅外選手、聯盟大事、國內青棒" },
+    ],
+    shots: [{ src: playerNews1, alt: "台灣棒球晨間簡報：今日重點與旅外台將推薦閱讀" }],
+  },
+  {
+    label: "網站",
+    name: "旅外球員追蹤 + 棒球知識家",
+    desc: "記錄台灣球員在大聯盟與小聯盟表現的網站，追蹤球員在大聯盟及 3A、2A 的比賽數據與動態。網站也用淺顯的方式介紹棒球規則與名詞。",
+    facts: [
+      { k: "追蹤層級", v: "大聯盟、3A、2A" },
+      { k: "AI 工具", v: "Claude Code、Vercel" },
+      { k: "網址", v: "abbc-space.tw/phobos", href: "/phobos" },
+    ],
+    shots: [
+      { src: phobos1, alt: "台灣球員動態頁：今日焦點球員卡與近期賽果" },
+      { src: phobos2, alt: "棒球名詞頁：搜尋框與打擊、投球進階名詞卡片" },
+    ],
+  },
+  {
+    label: "動作分析 SCRIPT 工具",
+    name: "揮棒動態捕捉",
+    desc: "利用 AI 實作揮棒動作的節點動態，把揮棒時身體各個關節的位置抓出來，看清楚整個動作的軌跡。",
+    facts: [
+      { k: "AI 工具", v: "Google Colab、Gemini" },
+      { k: "影片", v: "YouTube Shorts", href: "https://youtube.com/shorts/_v5VpdpLc88" },
+    ],
+    art: "swing",
+  },
+  {
+    label: "LINE BOT",
+    name: "Line Bot 小工具",
+    desc: "建立自用的 LINE Bot，可以直接在 LINE 裡查看、編輯自己的資產管理 Google Sheet，不用每次打開試算表。",
+    facts: [
+      { k: "AI 工具", v: "Claude" },
+      { k: "串接", v: "LINE、Google Sheet、Apps Script" },
+    ],
+    art: "linebot",
+  },
+  {
+    label: "iOS APP",
+    name: "棒球紀錄 App / Scoreboard",
+    desc: "逐球紀錄比賽的 App，取代傳統的紙本紀錄，可自動推算全場成績，方便累計與分享。",
+    facts: [{ k: "AI 工具", v: "Claude Code" }],
+    shots: [
+      { src: scoreboard1, alt: "棒球紀錄 App 首頁：進行中的比賽與最近的比賽" },
+      { src: scoreboard2, alt: "逐球紀錄畫面：打席列表、打擊結果與好球帶九宮格" },
+      { src: scoreboard3, alt: "比賽結果頁：逐局比分與每個打席的事件" },
+      { src: scoreboard4, alt: "進壘點分析：好球帶熱區與各區球數統計" },
+    ],
+  },
+];
+
+// 點圖片會開大張的版本（截圖字很小，框裡看不清楚）。
+const fullSize = new Map<ImageMetadata, string>();
+for (const p of projects) {
+  for (const s of p.shots ?? []) {
+    const img = await getImage({ src: s.src, width: Math.min(s.src.width, 2000), format: "webp", quality: 82 });
+    fullSize.set(s.src, img.src);
+  }
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ABBC Space</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <div class="topbar">
+      <a class="brand" href="/"><span class="sq"></span><span class="ci"></span>ABBC Space</a>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">BATU · AI PROJECTS · 2026</p>
+      <h1>{title}</h1>
+      <div class="bars" aria-hidden="true"><span></span><span></span></div>
+      <p class="sub">{description}</p>
+    </header>
+
+    <main class="wrap">
+      {
+        projects.map((p, i) => (
+          <section class:list={["proj", { flip: i % 2 === 1 }]} id={`p${i + 1}`}>
+            <div class="text">
+              <p class="label">
+                {pad(i + 1)} · {p.label}
+              </p>
+              <h2>{p.name}</h2>
+              <p class="desc">{p.desc}</p>
+              <ul class="facts">
+                {p.facts.map((f) => (
+                  <li>
+                    <b>{f.k}</b>
+                    {f.href ? (
+                      <a href={f.href} {...(isExternal(f.href) ? { target: "_blank", rel: "noopener" } : {})}>
+                        {f.v} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span>{f.v}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {p.shots ? (
+              <div class="visual" data-carousel>
+                <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label={`${p.name} 截圖`}>
+                  {p.shots.map((s, j) => (
+                    <figure class="slide" aria-label={`第 ${j + 1} 張，共 ${p.shots!.length} 張`}>
+                      <a href={fullSize.get(s.src)} target="_blank" rel="noopener" title="開啟大圖">
+                        <Image
+                          class="shot"
+                          src={s.src}
+                          alt={s.alt}
+                          widths={[480, 960]}
+                          sizes="(min-width: 820px) 440px, 90vw"
+                          format="webp"
+                          quality={80}
+                          loading={i === 0 && j === 0 ? "eager" : "lazy"}
+                        />
+                      </a>
+                    </figure>
+                  ))}
+                </div>
+                {p.shots.length > 1 && (
+                  <div class="controls">
+                    <button class="nav" type="button" data-prev aria-label="上一張">
+                      ←
+                    </button>
+                    <div class="dots">
+                      {p.shots.map((_, j) => (
+                        <button type="button" data-dot={j} aria-label={`第 ${j + 1} 張`} aria-current={j === 0 ? "true" : undefined} />
+                      ))}
+                    </div>
+                    <button class="nav" type="button" data-next aria-label="下一張">
+                      →
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div class="visual" aria-hidden="true">
+                {p.art === "swing" && (
+                  <svg class="art" viewBox="0 0 340 260">
+                    <path d="M60 210 C 100 60, 240 40, 300 120" fill="none" stroke="var(--shape)" stroke-width="18" stroke-linecap="round" />
+                    <path d="M60 210 C 100 60, 240 40, 300 120" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 8" />
+                    <g stroke="var(--ink)" stroke-width="2" fill="none" opacity=".55">
+                      <line x1="150" y1="70" x2="150" y2="130" />
+                      <line x1="150" y1="130" x2="125" y2="195" />
+                      <line x1="150" y1="130" x2="180" y2="195" />
+                      <line x1="150" y1="88" x2="195" y2="100" />
+                      <line x1="150" y1="88" x2="115" y2="110" />
+                    </g>
+                    <g fill="var(--primary)">
+                      <circle cx="150" cy="55" r="12" fill="var(--secondary)" />
+                      <circle cx="150" cy="88" r="6" />
+                      <circle cx="150" cy="130" r="6" />
+                      <circle cx="125" cy="195" r="6" />
+                      <circle cx="180" cy="195" r="6" />
+                      <circle cx="195" cy="100" r="6" />
+                      <circle cx="115" cy="110" r="6" />
+                    </g>
+                  </svg>
+                )}
+                {p.art === "linebot" && (
+                  <svg class="art" viewBox="0 0 340 260">
+                    <rect x="20" y="40" width="130" height="56" rx="28" fill="var(--secondary)" />
+                    <rect x="60" y="112" width="100" height="56" rx="28" fill="var(--primary)" />
+                    <path d="M172 140 L 200 140" stroke="var(--faint)" stroke-width="2" stroke-dasharray="3 5" />
+                    <g fill="none" stroke="var(--ink)" stroke-width="2" opacity=".5">
+                      <rect x="210" y="70" width="110" height="140" rx="8" />
+                      <line x1="210" y1="105" x2="320" y2="105" />
+                      <line x1="210" y1="140" x2="320" y2="140" />
+                      <line x1="210" y1="175" x2="320" y2="175" />
+                      <line x1="255" y1="70" x2="255" y2="210" />
+                    </g>
+                    <rect x="256" y="141" width="63" height="33" fill="var(--primary)" opacity=".85" />
+                  </svg>
+                )}
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </main>
+
+    <footer class="foot">
+      <span class="dot"></span>持續更新中。
+    </footer>
+
+    <script>
+      // 多張截圖的框：橫向 scroll-snap（觸控可以直接滑），按鈕與圓點只是幫忙捲動。
+      for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
+        const track = root.querySelector<HTMLElement>(".track")!;
+        const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+        const next = root.querySelector<HTMLButtonElement>("[data-next]");
+        const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+        if (!prev || !next) continue;
+        const count = dots.length;
+        const current = () => Math.round(track.scrollLeft / track.clientWidth);
+        const go = (i: number) => {
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+        };
+        const sync = () => {
+          const i = current();
+          dots.forEach((d, j) => (j === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+          prev.disabled = i <= 0;
+          next.disabled = i >= count - 1;
+        };
+        prev.addEventListener("click", () => go(current() - 1));
+        next.addEventListener("click", () => go(current() + 1));
+        dots.forEach((d, j) => d.addEventListener("click", () => go(j)));
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            go(current() + (e.key === "ArrowRight" ? 1 : -1));
+          }
+        });
+        let raf = 0;
+        track.addEventListener("scroll", () => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(sync);
+        });
+        sync();
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --soft: #f6f6f4;
+    --ink: #161616;
+    --muted: #6f6f6b;
+    --faint: #b9b9b4;
+    --line: #ececea;
+    --primary: #0b2a6f;
+    --on-primary: #ffffff;
+    --secondary: #d7192f;
+    --container: #eef2f9;
+    --shape: #c9d4ea;
+    --sec-container: #fde3e6;
+    --on-sec-container: #9e0f20;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 回首頁 */
+  .topbar {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 16px 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand .sq,
+  .brand .ci {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+  }
+  .brand .sq {
+    background: var(--primary);
+    border-radius: 3px;
+  }
+  .brand .ci {
+    background: var(--secondary);
+    border-radius: 50%;
+    margin-left: -6px;
+  }
+
+  /* hero */
+  .hero {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 96px 16px 64px;
+  }
+  .eyebrow {
+    margin: 0 0 28px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .bars {
+    margin-top: 28px;
+    display: flex;
+    gap: 6px;
+  }
+  .bars span {
+    width: 56px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--primary);
+  }
+  .bars span + span {
+    width: 24px;
+    background: var(--secondary);
+  }
+  .hero .sub {
+    margin: 32px 0 0;
+    max-width: 560px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  /* 作品 */
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .proj {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding: 120px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .proj:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .proj:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 820px) {
+    .proj {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 80px;
+    }
+    .proj.flip .text {
+      order: 2;
+    }
+  }
+  .label {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0 0 20px;
+  }
+  .proj h2 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .proj .desc {
+    margin: 24px 0 0;
+    max-width: 460px;
+  }
+  .facts {
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .facts li {
+    display: flex;
+    gap: 20px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .facts b {
+    font-weight: 500;
+    color: var(--secondary);
+    width: 72px;
+    flex: none;
+  }
+  .facts a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .facts a:hover {
+    text-decoration: underline;
+  }
+
+  /* 圖片框 */
+  .visual {
+    background: var(--container);
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+  }
+  .visual .art {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+  .visual[data-carousel] {
+    padding: 16px 16px 20px;
+  }
+  .track {
+    width: 100%;
+    height: clamp(280px, 42vw, 440px);
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    border-radius: 12px;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .slide {
+    margin: 0;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 20px 28px;
+    min-width: 0;
+  }
+  .slide a {
+    display: contents;
+    cursor: zoom-in;
+  }
+  .shot {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.25);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav:disabled {
+    background: var(--shape);
+    color: var(--on-primary);
+    cursor: default;
+  }
+  .nav:not(:disabled):hover {
+    background: #0e3488;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--faint);
+    cursor: pointer;
+    transition: width 0.2s, background 0.2s;
+  }
+  .dots button[aria-current="true"] {
+    width: 22px;
+    background: var(--secondary);
+  }
+  .nav:focus-visible,
+  .dots button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  @media (max-width: 520px) {
+    .visual {
+      padding: 24px;
+      min-height: 280px;
+    }
+    .slide {
+      padding: 12px 8px 20px;
+    }
+  }
+
+  /* footer */
+  .foot {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 96px 16px 120px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .foot .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-right: 10px;
+  }
+</style>
