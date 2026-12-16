@@ -60,7 +60,7 @@
 
 - [x] 根目錄 `drafts/` 放 batu 的靜態網頁手稿：加進 `.gitignore`；不在 `src/pages/`、`public/` 底下，所以不會被 build 進 `dist/`、也不會部署；ignore 的檔案不影響 `deploy.sh` 的「工作目錄乾淨」檢查。CLAUDE.md 目錄表補上說明（2026-12-16）
 
-## 🚧 AI 應用 Portfolio（`/ai-portfolio/`）
+## ✅ AI 應用 Portfolio（`/ai-portfolio/`，2026-12-16）
 
 > 來源：batu 在 claude.ai 做的 artifact「我的 AI 實作打線 · 台灣隊」＋手稿 `drafts/ai_portfolio/ai_portfolio.md`（文案與截圖）。branch `feat/ai-portfolio`。
 
@@ -83,6 +83,10 @@
 > batu：popup 是滿版的，想要 dialog 的呈現。branch `feat/lightbox-dialog`。
 
 - [x] 燈箱從滿版深色改成置中白色對話框（最大 1120×880，四周半透明暗底）：標題列放作品名稱＋張數＋關閉鈕；中間淺藍底放圖；底列是左右翻頁鈕＋圖說。點對話框外面或 Esc 關閉，點框內不會關。Chrome 實測桌面版，390px 寬用 headless 截圖確認（2026-12-16）
+
+## ✅ AI Portfolio 上線（2026-12-16）
+
+- [x] batu 併進 `main`（`fbf1eec`）並部署 → release `20261216-230708-fbf1eec`。驗證：正式網域 `/`、`/ai-portfolio/` 200（`/ai-portfolio` 308 到有斜線的網址）；首頁有連到 `/ai-portfolio/`；title／canonical 正確；webp 截圖 200；sitemap 有 `/` 和 `/ai-portfolio/`；`/phobos` 200；未知路徑 404；next 的 `release.txt` 也是新 id（2026-12-16）
 
 ## ❓ 待決問題
 
