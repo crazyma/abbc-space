@@ -35,6 +35,16 @@
 - [x] 驗證：正式網域與 next 的 `release.txt` 都是新 id；`https://abbc-space.tw/robots.txt` Allow 並列出 `/sitemap-index.xml`、`/phobos/sitemap.xml`；next 的 `robots.txt` 由 Caddy 固定回 Disallow；`www` 301 到正式網域；`/phobos`、`/phobos/sitemap.xml` 200；canonical 是 `https://abbc-space.tw/`。已回報 WebDevOps（2026-12-15）
 - [x] `deploy.sh` 與 `astro.config.mjs` 的 `SITE_URL` 預設值改成 `https://abbc-space.tw`；CLAUDE.md 部署段落更新（2026-12-15）
 
+## 🚧 自訂 404 頁
+
+> 來源：batu 在 claude.ai 上做的 artifact「404 · ABBC Space」（黑洞主題）。branch `feat/404-page`。
+
+- [x] 搬進 `src/pages/404.astro`（build 出 `dist/404.html`）；「回到首頁」改連 `/`，左上「ABBC Space」也連回首頁；加 `noindex`；不套 `Base.astro`（全版設計，Base 的 body 樣式會打架）（2026-12-16）
+- [x] 本機 build／preview 確認：sitemap 只有 `/`；preview 下未知路徑回 404 並顯示黑洞頁；桌面與窄螢幕截圖正常（2026-12-16）
+- [x] 整理請 WebDevOps 協助的事項：`.scratch/404-page/webdevops-request.md`（Caddy `handle_errors 404` → `/404.html`、確認不影響 `/phobos`、更新 `docs/08` §1.8）（2026-12-16）
+- [ ] batu 把交接帶回 WebDevOps；WebDevOps 套用後依交接檔的指令驗證
+- [ ] 併進 `main` 並部署（batu 同意後）
+
 ## ❓ 待決問題
 
 （目前沒有）
