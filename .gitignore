@@ -11,5 +11,6 @@ node_modules/
 *.key
 
 # 本機
+drafts/
 .DS_Store
 .claude/settings.local.json

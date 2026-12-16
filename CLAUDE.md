@@ -21,6 +21,7 @@
 | `scripts/deploy.sh` | 部署與回滾（照 WebDevOps 的部署規格） |
 | `docs/DEVLOG.md` | 待辦與進度的**單一事實來源** |
 | `.scratch/<feature>/issues/NN-*.md` | 實作切片票（進版控；public，不能寫 IP、id、秘密） |
+| `drafts/` | batu 的靜態網頁手稿（**gitignore，不進版控也不會部署**：deploy 只上傳 `dist/`，而 `dist/` 只來自 `src/pages/` 與 `public/`）。要上線的稿子搬進 `src/pages/` |
 | `.claude/settings.json` | 權限規則，以及 WebDevOps 提供的 push-gate、git-flow-guard hook |
 
 ## 邊界（ADR-010）

@@ -56,6 +56,10 @@
 - [x] 保留 canonical、description、sitemap link；本機 build／preview 確認：sitemap 只有 `/`，桌面版畫面與原稿一致（2026-12-16）
 - [x] batu 併進 `main`（`961dcaf`）並部署 → release `20261216-152708-961dcaf`。驗證：正式網域 `/` 200、title／canonical 正確、Phobos 卡片連 `/phobos`（200）；next 的 `release.txt` 也是新 id；`/robots.txt`、`/sitemap-0.xml` 200；未知路徑仍回 404 黑洞頁（2026-12-16）
 
+## ✅ 手稿資料夾 `drafts/`（2026-12-16）
+
+- [x] 根目錄 `drafts/` 放 batu 的靜態網頁手稿：加進 `.gitignore`；不在 `src/pages/`、`public/` 底下，所以不會被 build 進 `dist/`、也不會部署；ignore 的檔案不影響 `deploy.sh` 的「工作目錄乾淨」檢查。CLAUDE.md 目錄表補上說明（2026-12-16）
+
 ## ❓ 待決問題
 
 （目前沒有）
