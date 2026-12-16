@@ -93,6 +93,7 @@
 > batu：作品頁應該要有回首頁的指引。branch `feat/portfolio-back-home`。
 
 - [x] 頁首右上加「← 回首頁」按鈕（左上的「ABBC Space」本來就連回首頁，但不明顯）；頁尾加「← 回到 ABBC Space 首頁」。桌面與 390px 寬截圖確認（2026-12-16）
+- [x] batu 併進 `main`（`243b218`）並部署 → release `20261216-231747-243b218`。驗證：正式網域 `/ai-portfolio/` 200，頁首與頁尾都有連到 `/` 的回首頁連結；`/` 200；next 的 `release.txt` 也是新 id（2026-12-16）
 
 ## ❓ 待決問題
 
