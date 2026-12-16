@@ -1,22 +1,416 @@
 ---
-import Base from "../layouts/Base.astro";
+// 首頁（原稿是 batu 在 claude.ai 做的 artifact「ABBC Space」）。
+// 不套 Base.astro：這頁是全版設計，Base 的 body 樣式（max-width、padding）會打架；canonical／description／sitemap 直接寫在這裡。
+// 第一張「已上線」卡片原稿是 AI Playground（claude.ai 私人 artifact，訪客打不開），batu 決定改成 Phobos（2026-12-16）。
+const title = "ABBC Space";
+const description = "batu 的多專案匯集站：做出來的東西都放在這裡。";
+const canonical = new URL(Astro.url.pathname, Astro.site);
 
-// 掛在 abbc-space.tw 底下的子專案。靜態子專案放在本 repo（src/pages/<專案>/），動態專案各自一個 repo。
-const projects = [
-  { name: "Phobos", href: "/phobos", note: "棒球進階數據" },
+// 已上線的子專案。靜態子專案放在本 repo（src/pages/<專案>/），動態專案各自一個 repo。
+const live = {
+  name: "Phobos",
+  href: "/phobos",
+  desc: "棒球進階數據：用數字看球員、看比賽。",
+};
+
+// 還沒上線的空位（純裝飾，沒有連結）。
+const wip = [
+  { k: "02 · 製作中", h: "更多內容製作中", d: "正在一塊一塊堆起來。", bar: 35, art: "blocks" },
+  { k: "03 · 發想中", h: "還在腦中成形", d: "先記下來，之後再動手。", bar: 10, art: "orbit" },
+  { k: "04 · 實驗中", h: "正在試做", d: "邊做邊改，看看會長成什麼樣子。", bar: 60, art: "triangle" },
+  { k: "05 · 敬請期待", h: "下一個點子", d: "空位先留著。", bar: 0, art: "dots" },
 ];
 ---
 
-<Base title="abbc-space">
-  <h1>abbc-space</h1>
-  <p>batu 的多專案匯集站。</p>
-  <ul>
-    {
-      projects.map((p) => (
-        <li>
-          <a href={p.href}>{p.name}</a>：{p.note}
-        </li>
-      ))
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header>
+      <div class="topbar">
+        <a class="brand" href="/"><span class="sq"></span><span class="ci"></span>ABBC Space</a>
+        <span class="status">WORK IN PROGRESS</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>ABBC<br />Space<span class="dot">.</span></h1>
+        <p class="tag">A space still under construction.<br />Where ideas spark, take shape, and get built.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 460 460">
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="0" y1="115" x2="460" y2="115"></line><line x1="0" y1="230" x2="460" y2="230"></line><line x1="0" y1="345" x2="460" y2="345"></line>
+            <line x1="115" y1="0" x2="115" y2="460"></line><line x1="230" y1="0" x2="230" y2="460"></line><line x1="345" y1="0" x2="345" y2="460"></line>
+          </g>
+          <rect x="40" y="240" width="190" height="190" rx="10" fill="var(--primary)"></rect>
+          <circle cx="320" cy="140" r="95" fill="var(--container)"></circle>
+          <circle cx="320" cy="140" r="95" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 9"></circle>
+          <path d="M250 430 L 345 270 L 440 430 Z" fill="var(--secondary)"></path>
+          <rect x="70" y="60" width="110" height="110" rx="10" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 7" opacity=".45"></rect>
+          <circle cx="180" cy="60" r="9" fill="var(--secondary)"></circle>
+          <circle cx="320" cy="140" r="18" fill="var(--secondary)"></circle>
+          <path d="M135 335 h40 M155 315 v40" stroke="var(--on-primary)" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </section>
+
+    <main class="wrap" id="work">
+      <div class="sechead">
+        <h2 class="big">Projects<span>.</span></h2>
+      </div>
+      <div class="grid">
+        <a class="card live" href={live.href}>
+          <div class="card-top">
+            <span class="k">01 · 已上線</span>
+            <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="34" cy="34" r="26" fill="none" stroke="var(--on-primary)" stroke-width="2" opacity=".6"></circle>
+              <rect x="44" y="44" width="44" height="44" rx="6" fill="var(--secondary)"></rect>
+              <circle cx="34" cy="34" r="6" fill="var(--on-primary)"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3>{live.name}</h3>
+            <p class="d">{live.desc}</p>
+            <span class="go">進去看看 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+
+        {
+          wip.map((c) => (
+            <div class="card wip">
+              <span class="k">{c.k}</span>
+              {c.art === "blocks" && (
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <rect x="10" y="60" width="50" height="50" rx="6" fill="var(--shape)" />
+                  <rect x="60" y="60" width="50" height="50" rx="6" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="4 5" />
+                  <rect x="35" y="10" width="50" height="50" rx="6" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="4 5" />
+                </svg>
+              )}
+              {c.art === "orbit" && (
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="4 6" />
+                  <circle cx="60" cy="60" r="14" fill="var(--secondary)" />
+                  <circle cx="96" cy="26" r="6" fill="var(--shape)" />
+                </svg>
+              )}
+              {c.art === "triangle" && (
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <path d="M60 14 L 106 100 L 14 100 Z" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="4 6" />
+                  <path d="M60 52 L 82 92 L 38 92 Z" fill="var(--primary)" />
+                </svg>
+              )}
+              {c.art === "dots" && (
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <g fill="var(--faint)">
+                    <circle cx="30" cy="60" r="8" />
+                    <circle cx="60" cy="60" r="8" />
+                  </g>
+                  <circle cx="90" cy="60" r="8" fill="var(--secondary)" />
+                </svg>
+              )}
+              <div>
+                <h3>{c.h}</h3>
+                <p class="d">{c.d}</p>
+                {c.bar > 0 && (
+                  <div class="bar">
+                    <b style={`width:${c.bar}%`} />
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p class="big">Keep <em>building</em>,<br />keep <em class="red">thinking</em>.</p>
+      <p class="note"><span class="ci"></span>ABBC Space · 持續更新中</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --soft: #f6f6f4;
+    --ink: #141414;
+    --muted: #6f6f6b;
+    --faint: #c4c4bf;
+    --line: #ececea;
+    --primary: #0b2a6f;
+    --on-primary: #ffffff;
+    --secondary: #d7192f;
+    --container: #eef2f9;
+    --shape: #c9d4ea;
+    --sec-container: #fde3e6;
+    --on-sec-container: #9e0f20;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a {
+    color: inherit;
+  }
+
+  /* header */
+  .topbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .sq,
+  .ci {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+  }
+  .sq {
+    background: var(--primary);
+    border-radius: 3px;
+  }
+  .ci {
+    background: var(--secondary);
+    border-radius: 50%;
+  }
+  .brand .ci {
+    margin-left: -6px;
+  }
+  .status {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+
+  /* hero */
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 16px 120px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .hero {
+      grid-template-columns: 1.15fr 1fr;
+      padding-top: 96px;
     }
-  </ul>
-</Base>
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(64px, 13vw, 148px);
+    line-height: 0.92;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+  .hero h1 .dot {
+    color: var(--secondary);
+  }
+  .hero .tag {
+    margin: 36px 0 0;
+    font-size: clamp(20px, 2.6vw, 26px);
+    line-height: 1.5;
+    font-weight: 500;
+    max-width: 520px;
+  }
+  .art svg {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* projects */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .big {
+    margin: 0;
+    font-size: clamp(40px, 8vw, 96px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .big span {
+    color: var(--faint);
+  }
+  .sechead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 96px 0 48px;
+    border-top: 1px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 120px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .card {
+    border-radius: 22px;
+    padding: 32px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .card.live {
+    background: var(--primary);
+    color: var(--on-primary);
+    grid-column: 1/-1;
+  }
+  @media (min-width: 1000px) {
+    .card.live {
+      grid-column: span 2;
+    }
+  }
+  .card.live:hover {
+    background: #0e3488;
+  }
+  .card .k {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    opacity: 0.75;
+  }
+  .card h3 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .card .d {
+    margin: 16px 0 0;
+    max-width: 440px;
+    opacity: 0.85;
+  }
+  .card .go {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .card .go i {
+    font-style: normal;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card.wip {
+    border: 2px dashed var(--faint);
+    color: var(--muted);
+  }
+  .card.wip h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .card.wip svg {
+    width: 120px;
+    height: 120px;
+  }
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+    margin-top: 18px;
+  }
+  .bar b {
+    display: block;
+    height: 100%;
+    background: var(--secondary);
+  }
+
+  /* footer */
+  .foot {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 96px 16px 120px;
+    border-top: 1px solid var(--line);
+  }
+  .foot .big {
+    font-size: clamp(36px, 7vw, 80px);
+  }
+  .foot .big em {
+    font-style: normal;
+    color: var(--primary);
+  }
+  .foot .big em.red {
+    color: var(--secondary);
+  }
+  .foot .note {
+    margin: 40px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .foot .note .ci {
+    width: 10px;
+    height: 10px;
+  }
+</style>
