@@ -31,7 +31,34 @@ type Project = {
   art?: "swing" | "linebot";
 };
 
+// 順序：batu 2026-12-16 指定（Scoreboard、網站、Profile、新聞、揮棒、LINE Bot）。編號與左右交錯依陣列順序自動產生。
 const projects: Project[] = [
+  {
+    label: "iOS APP",
+    name: "棒球紀錄 App / Scoreboard",
+    desc: "逐球紀錄比賽的 App，取代傳統的紙本紀錄，可自動推算全場成績，方便累計與分享。",
+    facts: [{ k: "AI 工具", v: "Claude Code" }],
+    shots: [
+      { src: scoreboard1, alt: "棒球紀錄 App 首頁：進行中的比賽與最近的比賽" },
+      { src: scoreboard2, alt: "逐球紀錄畫面：打席列表、打擊結果與好球帶九宮格" },
+      { src: scoreboard3, alt: "比賽結果頁：逐局比分與每個打席的事件" },
+      { src: scoreboard4, alt: "進壘點分析：好球帶熱區與各區球數統計" },
+    ],
+  },
+  {
+    label: "網站",
+    name: "旅外球員追蹤 + 棒球知識家",
+    desc: "記錄台灣球員在大聯盟與小聯盟表現的網站，追蹤球員在大聯盟及 3A、2A 的比賽數據與動態。網站也用淺顯的方式介紹棒球規則與名詞。",
+    facts: [
+      { k: "追蹤層級", v: "大聯盟、3A、2A" },
+      { k: "AI 工具", v: "Claude Code、Vercel" },
+      { k: "網址", v: "abbc-space.tw/phobos", href: "/phobos" },
+    ],
+    shots: [
+      { src: phobos1, alt: "台灣球員動態頁：今日焦點球員卡與近期賽果" },
+      { src: phobos2, alt: "棒球名詞頁：搜尋框與打擊、投球進階名詞卡片" },
+    ],
+  },
   {
     label: "CLAUDE SKILL",
     name: "Baseball Player Profile Creator",
@@ -59,20 +86,6 @@ const projects: Project[] = [
     shots: [{ src: playerNews1, alt: "台灣棒球晨間簡報：今日重點與旅外台將推薦閱讀" }],
   },
   {
-    label: "網站",
-    name: "旅外球員追蹤 + 棒球知識家",
-    desc: "記錄台灣球員在大聯盟與小聯盟表現的網站，追蹤球員在大聯盟及 3A、2A 的比賽數據與動態。網站也用淺顯的方式介紹棒球規則與名詞。",
-    facts: [
-      { k: "追蹤層級", v: "大聯盟、3A、2A" },
-      { k: "AI 工具", v: "Claude Code、Vercel" },
-      { k: "網址", v: "abbc-space.tw/phobos", href: "/phobos" },
-    ],
-    shots: [
-      { src: phobos1, alt: "台灣球員動態頁：今日焦點球員卡與近期賽果" },
-      { src: phobos2, alt: "棒球名詞頁：搜尋框與打擊、投球進階名詞卡片" },
-    ],
-  },
-  {
     label: "動作分析 SCRIPT 工具",
     name: "揮棒動態捕捉",
     desc: "利用 AI 實作揮棒動作的節點動態，把揮棒時身體各個關節的位置抓出來，看清楚整個動作的軌跡。",
@@ -91,18 +104,6 @@ const projects: Project[] = [
       { k: "串接", v: "LINE、Google Sheet、Apps Script" },
     ],
     art: "linebot",
-  },
-  {
-    label: "iOS APP",
-    name: "棒球紀錄 App / Scoreboard",
-    desc: "逐球紀錄比賽的 App，取代傳統的紙本紀錄，可自動推算全場成績，方便累計與分享。",
-    facts: [{ k: "AI 工具", v: "Claude Code" }],
-    shots: [
-      { src: scoreboard1, alt: "棒球紀錄 App 首頁：進行中的比賽與最近的比賽" },
-      { src: scoreboard2, alt: "逐球紀錄畫面：打席列表、打擊結果與好球帶九宮格" },
-      { src: scoreboard3, alt: "比賽結果頁：逐局比分與每個打席的事件" },
-      { src: scoreboard4, alt: "進壘點分析：好球帶熱區與各區球數統計" },
-    ],
   },
 ];
 
