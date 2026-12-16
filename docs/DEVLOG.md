@@ -42,8 +42,9 @@
 - [x] 搬進 `src/pages/404.astro`（build 出 `dist/404.html`）；「回到首頁」改連 `/`，左上「ABBC Space」也連回首頁；加 `noindex`；不套 `Base.astro`（全版設計，Base 的 body 樣式會打架）（2026-12-16）
 - [x] 本機 build／preview 確認：sitemap 只有 `/`；preview 下未知路徑回 404 並顯示黑洞頁；桌面與窄螢幕截圖正常（2026-12-16）
 - [x] 整理請 WebDevOps 協助的事項：`.scratch/404-page/webdevops-request.md`（Caddy `handle_errors 404` → `/404.html`、確認不影響 `/phobos`、更新 `docs/08` §1.8）（2026-12-16）
-- [ ] batu 把交接帶回 WebDevOps；WebDevOps 套用後依交接檔的指令驗證
-- [ ] 併進 `main` 並部署（batu 同意後）
+- [x] 需求已用 cross-session 訊息直接送給 WebDevOps session（batu 指示，2026-12-16）
+- [x] batu 併進 `main`（`bbc9df7`）並部署 → release `20261216-145822-bbc9df7`。驗證：`/`、`/robots.txt` 200，`release.txt` 對得上；`/404.html` 在正式網域與 next 都是 200；sitemap 只有 `/`；`/no-such-page/` 仍回 Caddy 預設的 404（等 WebDevOps 加 `handle_errors`）（2026-12-16）
+- [ ] WebDevOps 套用 `handle_errors` 後，依交接檔的指令驗證：未知路徑回 404 且顯示黑洞頁、`/phobos` 不受影響
 
 ## ❓ 待決問題
 
