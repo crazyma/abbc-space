@@ -13,9 +13,15 @@ const live = {
   desc: "棒球進階數據：用數字看球員、看比賽。",
 };
 
+// 第二個上線的子專案（靜態，本 repo 的 src/pages/ai-portfolio/）。取代原本「02 · 製作中」的空位（batu 決定，2026-12-16）。
+const portfolio = {
+  name: "AI 應用 Portfolio",
+  href: "/ai-portfolio/",
+  desc: "用 AI（主要是 Claude）做出來的大大小小作品。",
+};
+
 // 還沒上線的空位（純裝飾，沒有連結）。
 const wip = [
-  { k: "02 · 製作中", h: "更多內容製作中", d: "正在一塊一塊堆起來。", bar: 35, art: "blocks" },
   { k: "03 · 發想中", h: "還在腦中成形", d: "先記下來，之後再動手。", bar: 10, art: "orbit" },
   { k: "04 · 實驗中", h: "正在試做", d: "邊做邊改，看看會長成什麼樣子。", bar: 60, art: "triangle" },
   { k: "05 · 敬請期待", h: "下一個點子", d: "空位先留著。", bar: 0, art: "dots" },
@@ -80,6 +86,23 @@ const wip = [
           <div>
             <h3>{live.name}</h3>
             <p class="d">{live.desc}</p>
+            <span class="go">進去看看 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+
+        <a class="card link" href={portfolio.href}>
+          <div class="card-top">
+            <span class="k">02 · 已上線</span>
+            <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="8" y="8" width="38" height="38" rx="6" fill="var(--primary)"></rect>
+              <rect x="50" y="8" width="38" height="38" rx="6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 5"></rect>
+              <rect x="8" y="50" width="38" height="38" rx="6" fill="var(--shape)"></rect>
+              <circle cx="69" cy="69" r="15" fill="var(--secondary)"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3>{portfolio.name}</h3>
+            <p class="d">{portfolio.desc}</p>
             <span class="go">進去看看 <i aria-hidden="true">→</i></span>
           </div>
         </a>
@@ -322,6 +345,20 @@ const wip = [
   }
   .card.live:hover {
     background: #0e3488;
+  }
+  .card.link {
+    background: var(--container);
+    color: var(--ink);
+  }
+  .card.link:hover {
+    background: #e3e9f5;
+  }
+  .card.link h3 {
+    font-size: clamp(30px, 3.4vw, 40px);
+    line-height: 1.1;
+  }
+  .card.link .go i {
+    color: var(--on-primary);
   }
   .card .k {
     font-size: 13px;
