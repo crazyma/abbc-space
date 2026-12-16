@@ -48,13 +48,41 @@
 - 規格補充（`docs/08` §1.8）：Caddy 只讀產物根目錄的 `404.html`，子路徑自己的 404 頁不會被用到；404 頁會出現在任何路徑底下，引用的資源要用絕對路徑或 inline
 - 備註：`handle_errors` 的回應沒有壓縮（404 頁 4680B）。要壓縮的話由 WebDevOps 在 `handle_errors` 裡加 `encode`，不急
 
-## 🚧 新首頁（ABBC Space 設計）
+## ✅ 新首頁（ABBC Space 設計，2026-12-16）
 
 > 來源：batu 在 claude.ai 上做的 artifact「ABBC Space」。branch `feat/home-page`。
 
 - [x] 搬進 `src/pages/index.astro`；第一張「已上線」卡片從 AI Playground（claude.ai 私人 artifact，訪客打不開）改成 Phobos，連到 `/phobos`（batu 決定）；不套 `Base.astro`（全版設計），inline style 整理成 class（2026-12-16）
 - [x] 保留 canonical、description、sitemap link；本機 build／preview 確認：sitemap 只有 `/`，桌面版畫面與原稿一致（2026-12-16）
-- [ ] batu 併進 `main` 並部署到正式網域
+- [x] batu 併進 `main`（`961dcaf`）並部署 → release `20261216-152708-961dcaf`。驗證：正式網域 `/` 200、title／canonical 正確、Phobos 卡片連 `/phobos`（200）；next 的 `release.txt` 也是新 id；`/robots.txt`、`/sitemap-0.xml` 200；未知路徑仍回 404 黑洞頁（2026-12-16）
+
+## ✅ 手稿資料夾 `drafts/`（2026-12-16）
+
+- [x] 根目錄 `drafts/` 放 batu 的靜態網頁手稿：加進 `.gitignore`；不在 `src/pages/`、`public/` 底下，所以不會被 build 進 `dist/`、也不會部署；ignore 的檔案不影響 `deploy.sh` 的「工作目錄乾淨」檢查。CLAUDE.md 目錄表補上說明（2026-12-16）
+
+## 🚧 AI 應用 Portfolio（`/ai-portfolio/`）
+
+> 來源：batu 在 claude.ai 做的 artifact「我的 AI 實作打線 · 台灣隊」＋手稿 `drafts/ai_portfolio/ai_portfolio.md`（文案與截圖）。branch `feat/ai-portfolio`。
+
+- [x] 新頁 `src/pages/ai-portfolio/index.astro`：沿用台灣隊版的版面與配色（batu 指定，與首頁同一組顏色），文案換成手稿的 6 個作品；左上加「ABBC Space」連回首頁（2026-12-16）
+- [x] 拿掉 hero 的「看作品」按鈕、標籤 chips 和作品目錄（batu 截圖指定）（2026-12-16）
+- [x] 圖片框支援多張圖左右翻頁（scroll-snap，按鈕、圓點、觸控滑動、鍵盤左右鍵）；點圖開大圖；截圖放 `src/assets/ai-portfolio/`，用 `astro:assets` 轉成 webp（2026-12-16）
+- [x] 本機 build／preview 確認：sitemap 多了 `/ai-portfolio/`；桌面與 390px 寬畫面正常；輪播的按鈕、圓點、停用狀態正確（2026-12-16）
+- [x] public repo 個資：`scoreboard-4` 裡的投手姓名（兩處）用色塊遮掉（batu 決定）；隊名、背號保留（2026-12-16）
+
+## ✅ AI Portfolio 調整＋首頁連結（2026-12-16）
+
+> batu 看過本機預覽後提出。branch `feat/portfolio-lightbox`。
+
+- [x] 首頁：把「02 · 製作中」卡片換成連到 `/ai-portfolio/` 的「02 · 已上線」卡片（淺藍底，和 Phobos 的深藍大卡區隔）；其餘製作中卡片維持 03～05（2026-12-16）
+- [x] 作品頁：縮圖加大（版寬 1120、文字：圖片＝5:7、框高最高 560px）（2026-12-16）
+- [x] 作品頁：點圖開 popup 圖片瀏覽（`<dialog>`，左右翻頁、鍵盤、手機滑動、點暗處或 Esc 關閉；關掉後框停在最後看的那張；cmd／ctrl＋點擊仍是新分頁開圖）。Chrome 實測桌面版，390px 寬用 headless 截圖確認（2026-12-16）
+
+## ✅ 圖片瀏覽改成置中對話框（2026-12-16）
+
+> batu：popup 是滿版的，想要 dialog 的呈現。branch `feat/lightbox-dialog`。
+
+- [x] 燈箱從滿版深色改成置中白色對話框（最大 1120×880，四周半透明暗底）：標題列放作品名稱＋張數＋關閉鈕；中間淺藍底放圖；底列是左右翻頁鈕＋圖說。點對話框外面或 Esc 關閉，點框內不會關。Chrome 實測桌面版，390px 寬用 headless 截圖確認（2026-12-16）
 
 ## ❓ 待決問題
 
