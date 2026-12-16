@@ -132,6 +132,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   <body>
     <div class="topbar">
       <a class="brand" href="/"><span class="sq"></span><span class="ci"></span>ABBC Space</a>
+      <a class="home-link" href="/"><span aria-hidden="true">←</span> 回首頁</a>
     </div>
 
     <header class="hero">
@@ -250,7 +251,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     </main>
 
     <footer class="foot">
-      <span class="dot"></span>持續更新中。
+      <p class="note"><span class="dot"></span>持續更新中。</p>
+      <a class="home-link" href="/"><span aria-hidden="true">←</span> 回到 ABBC Space 首頁</a>
     </footer>
 
     <dialog class="lightbox" aria-labelledby="lb-title">
@@ -422,6 +424,30 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     max-width: 1120px;
     margin: 0 auto;
     padding: 28px 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--container);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .home-link:hover {
+    background: var(--shape);
+  }
+  .home-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
   .brand {
     display: inline-flex;
@@ -848,6 +874,14 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .foot .note {
+    margin: 0;
   }
   .foot .dot {
     display: inline-block;
