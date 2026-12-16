@@ -172,13 +172,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
                 <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label={`${p.name} 截圖`}>
                   {p.shots.map((s, j) => (
                     <figure class="slide" aria-label={`第 ${j + 1} 張，共 ${p.shots!.length} 張`}>
-                      <a href={fullSize.get(s.src)} target="_blank" rel="noopener" title="開啟大圖">
+                      <a href={fullSize.get(s.src)} data-lightbox={j} target="_blank" rel="noopener" title="放大檢視">
                         <Image
                           class="shot"
                           src={s.src}
                           alt={s.alt}
-                          widths={[480, 960]}
-                          sizes="(min-width: 820px) 440px, 90vw"
+                          widths={[640, 1280]}
+                          sizes="(min-width: 820px) 620px, 92vw"
                           format="webp"
                           quality={80}
                           loading={i === 0 && j === 0 ? "eager" : "lazy"}
@@ -253,20 +253,38 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <span class="dot"></span>持續更新中。
     </footer>
 
+    <dialog class="lightbox" aria-label="圖片瀏覽">
+      <div class="lb-bar">
+        <span class="lb-count" aria-live="polite"></span>
+        <button class="lb-btn" type="button" data-lb-close aria-label="關閉">✕</button>
+      </div>
+      <div class="lb-stage">
+        <img class="lb-img" alt="" />
+        <button class="lb-btn lb-nav lb-prev" type="button" data-lb-prev aria-label="上一張">←</button>
+        <button class="lb-btn lb-nav lb-next" type="button" data-lb-next aria-label="下一張">→</button>
+      </div>
+      <p class="lb-cap"></p>
+    </dialog>
+
     <script>
+      const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       // 多張截圖的框：橫向 scroll-snap（觸控可以直接滑），按鈕與圓點只是幫忙捲動。
+      // 每個框記下自己的 go()，燈箱關掉時用來把框停在最後看的那張。
+      const carousels = new Map<HTMLElement, (i: number, instant?: boolean) => void>();
       for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
         const track = root.querySelector<HTMLElement>(".track")!;
         const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
         const next = root.querySelector<HTMLButtonElement>("[data-next]");
         const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
-        if (!prev || !next) continue;
-        const count = dots.length;
+        const count = root.querySelectorAll(".slide").length;
         const current = () => Math.round(track.scrollLeft / track.clientWidth);
-        const go = (i: number) => {
-          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-          track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+        const go = (i: number, instant = false) => {
+          const left = Math.max(0, Math.min(count - 1, i)) * track.clientWidth;
+          track.scrollTo({ left, behavior: instant || reduceMotion() ? "auto" : "smooth" });
         };
+        carousels.set(root, go);
+        if (!prev || !next) continue;
         const sync = () => {
           const i = current();
           dots.forEach((d, j) => (j === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
@@ -289,6 +307,73 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         });
         sync();
       }
+
+      // 燈箱：點框裡的圖，用 <dialog> 開大圖，同一個作品的截圖可以左右翻。
+      // 沒有 JS 時連結本身會在新分頁開大圖。
+      const lb = document.querySelector<HTMLDialogElement>(".lightbox")!;
+      const lbImg = lb.querySelector<HTMLImageElement>(".lb-img")!;
+      const lbCount = lb.querySelector<HTMLElement>(".lb-count")!;
+      const lbCap = lb.querySelector<HTMLElement>(".lb-cap")!;
+      const lbPrev = lb.querySelector<HTMLButtonElement>("[data-lb-prev]")!;
+      const lbNext = lb.querySelector<HTMLButtonElement>("[data-lb-next]")!;
+      let group: { src: string; alt: string }[] = [];
+      let index = 0;
+      let owner: HTMLElement | null = null;
+
+      const show = (i: number) => {
+        index = Math.max(0, Math.min(group.length - 1, i));
+        const item = group[index];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCap.textContent = item.alt;
+        const many = group.length > 1;
+        lbCount.textContent = many ? `${index + 1} / ${group.length}` : "";
+        lbPrev.hidden = lbNext.hidden = !many;
+        lbPrev.disabled = index <= 0;
+        lbNext.disabled = index >= group.length - 1;
+        // 先載好隔壁兩張，翻頁時不會等
+        for (const n of [group[index - 1], group[index + 1]]) if (n) new Image().src = n.src;
+      };
+
+      for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-lightbox]")) {
+        a.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // 保留「在新分頁開啟」
+          e.preventDefault();
+          owner = a.closest<HTMLElement>("[data-carousel]");
+          group = [...owner!.querySelectorAll<HTMLAnchorElement>("[data-lightbox]")].map((x) => ({
+            src: x.href,
+            alt: x.querySelector("img")?.alt ?? "",
+          }));
+          show(Number(a.dataset.lightbox));
+          lb.showModal();
+        });
+      }
+
+      lbPrev.addEventListener("click", () => show(index - 1));
+      lbNext.addEventListener("click", () => show(index + 1));
+      lb.querySelector("[data-lb-close]")!.addEventListener("click", () => lb.close());
+      lb.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "ArrowRight") show(index + 1);
+      });
+      // 點圖片以外的暗色區域就關掉
+      lb.addEventListener("click", (e) => {
+        const t = e.target as HTMLElement;
+        if (t === lb || t.classList.contains("lb-stage") || t.classList.contains("lb-bar")) lb.close();
+      });
+      // 手機左右滑動翻頁
+      let x0: number | null = null;
+      lb.addEventListener("pointerdown", (e) => (x0 = e.pointerType === "mouse" ? null : e.clientX));
+      lb.addEventListener("pointerup", (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      });
+      lb.addEventListener("close", () => {
+        if (owner) carousels.get(owner)?.(index, true);
+        lbImg.removeAttribute("src");
+      });
     </script>
   </body>
 </html>
@@ -325,7 +410,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
   /* 回首頁 */
   .topbar {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 28px 16px 0;
   }
@@ -357,7 +442,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
   /* hero */
   .hero {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 96px 16px 64px;
   }
@@ -399,7 +484,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
   /* 作品 */
   .wrap {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 16px;
   }
@@ -418,9 +503,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     border-bottom: 0;
   }
   @media (min-width: 820px) {
+    /* 圖片欄比文字欄寬（5:7），flip 時欄位順序反過來 */
     .proj {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 80px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 64px;
+    }
+    .proj.flip {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
     .proj.flip .text {
       order: 2;
@@ -491,11 +580,11 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     height: auto;
   }
   .visual[data-carousel] {
-    padding: 16px 16px 20px;
+    padding: 12px 12px 18px;
   }
   .track {
     width: 100%;
-    height: clamp(280px, 42vw, 440px);
+    height: clamp(320px, 50vw, 560px);
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -517,7 +606,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px 20px 28px;
+    padding: 16px 16px 24px;
     min-width: 0;
   }
   .slide a {
@@ -591,14 +680,135 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       padding: 24px;
       min-height: 280px;
     }
+    .visual[data-carousel] {
+      padding: 8px 8px 14px;
+    }
     .slide {
-      padding: 12px 8px 20px;
+      padding: 10px 6px 18px;
+    }
+  }
+
+  /* 燈箱 */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0a1022;
+    color: #fff;
+  }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .lb-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 72px;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  .lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .lb-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-btn:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .lb-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .lb-btn[hidden] {
+    display: none;
+  }
+  .lb-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lb-prev {
+    left: 16px;
+  }
+  .lb-next {
+    right: 16px;
+  }
+  .lb-cap {
+    margin: 0;
+    padding: 14px 16px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  @media (max-width: 640px) {
+    .lb-stage {
+      padding: 0 8px;
+    }
+    .lb-nav {
+      top: auto;
+      bottom: -58px;
+      transform: none;
+    }
+    .lb-prev {
+      left: calc(50% - 56px);
+    }
+    .lb-next {
+      right: calc(50% - 56px);
+    }
+    .lb-cap {
+      padding-top: 72px;
     }
   }
 
   /* footer */
   .foot {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 96px 16px 120px;
     border-top: 1px solid var(--line);
