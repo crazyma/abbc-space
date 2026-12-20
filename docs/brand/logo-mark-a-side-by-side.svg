@@ -1,0 +1,5 @@
+<!-- 舊版頁首 logo（A：並排）：14px 方形＋14px 圓形，間距 4px。2026-12-20 改用 logo-mark.svg（左上右下），這份留作參考。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 14">
+  <rect x="0" y="0" width="14" height="14" rx="3" fill="#0b2a6f"/>
+  <circle cx="25" cy="7" r="7" fill="#d7192f"/>
+</svg>

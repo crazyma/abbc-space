@@ -2,6 +2,8 @@
 // 首頁（原稿是 batu 在 claude.ai 做的 artifact「ABBC Space」）。
 // 不套 Base.astro：這頁是全版設計，Base 的 body 樣式（max-width、padding）會打架；canonical／description／sitemap 直接寫在這裡。
 // 第一張「已上線」卡片原稿是 AI Playground（claude.ai 私人 artifact，訪客打不開），batu 決定改成 Phobos（2026-12-16）。
+import BrandMark from "../components/BrandMark.astro";
+
 const title = "ABBC Space";
 const description = "batu 的多專案匯集站：做出來的東西都放在這裡。";
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -37,11 +39,14 @@ const wip = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <header>
       <div class="topbar">
-        <a class="brand" href="/"><span class="sq"></span><span class="ci"></span>ABBC Space</a>
+        <a class="brand" href="/"><BrandMark size={24} />ABBC Space</a>
         <span class="status">WORK IN PROGRESS</span>
       </div>
     </header>
@@ -213,22 +218,12 @@ const wip = [
     letter-spacing: 0.02em;
     text-decoration: none;
   }
-  .sq,
   .ci {
     width: 14px;
     height: 14px;
     display: inline-block;
-  }
-  .sq {
-    background: var(--primary);
-    border-radius: 3px;
-  }
-  .ci {
     background: var(--secondary);
     border-radius: 50%;
-  }
-  .brand .ci {
-    margin-left: -6px;
   }
   .status {
     font-size: 13px;
