@@ -110,6 +110,17 @@
 - [x] 順序改成：Scoreboard、旅外球員追蹤＋棒球知識家、Player Profile Creator、新聞追蹤器、揮棒動態捕捉、Line Bot。編號 01～06 與左右交錯照新順序自動產生；本機 build 截圖確認（2026-12-16）
 - [x] batu 併進 `main`（`d9831c5`）並部署 → release `20261216-232634-d9831c5`。驗證：正式網域 `/ai-portfolio/` 作品順序正確；next 的 `release.txt` 也是新 id（2026-12-16）
 
+## ✅ favicon 與頁首 logo 改成左上右下（2026-12-20）
+
+> batu：頁籤圖示換成 ABBC 的 logo，並把兩個幾何圖形改成左上右下排列。比較過並排、重疊、白底、「圓形咬掉方形一角」等版本後，batu 選 H1（圓形咬掉方形一角，中間留一小段縫）。原本的並排樣式（A）留在 `docs/brand/` 當參考。branch `feat/favicon`。
+
+- [x] `public/favicon.svg`（H1）＋ `favicon.ico`（16/32/48，舊瀏覽器、Safari 備援）＋ `apple-touch-icon.png`（180，白底）（2026-12-20）
+- [x] 所有頁面（`Base.astro`、首頁、404、AI Portfolio）的 `<head>` 加上 icon 連結（2026-12-20）
+- [x] 首頁、AI Portfolio 的頁首 logo 換成 H1（`src/components/BrandMark.astro`）；404 頁首原本就沒有圖形，不動（2026-12-20）
+- [x] `docs/brand/`：H1 與原本並排樣式 A 的 SVG＋幾何說明（2026-12-20）
+- [x] 本機 build 截圖確認：首頁、AI Portfolio 頁首；`dist/` 三頁都有 icon 連結（2026-12-20）
+- [ ] batu 併進 `main` 並部署
+
 ## ❓ 待決問題
 
 （目前沒有）

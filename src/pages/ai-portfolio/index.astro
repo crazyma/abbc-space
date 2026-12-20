@@ -4,6 +4,7 @@
 // 不套 Base.astro：全版設計，Base 的 body 樣式（max-width、padding）會打架；canonical／description／sitemap 直接寫在這裡。
 import type { ImageMetadata } from "astro";
 import { Image, getImage } from "astro:assets";
+import BrandMark from "../../components/BrandMark.astro";
 
 import profile1 from "../../assets/ai-portfolio/profile-1.png";
 import profile2 from "../../assets/ai-portfolio/profile-2.png";
@@ -129,10 +130,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div class="topbar">
-      <a class="brand" href="/"><span class="sq"></span><span class="ci"></span>ABBC Space</a>
+      <a class="brand" href="/"><BrandMark size={22} />ABBC Space</a>
       <a class="home-link" href="/"><span aria-hidden="true">←</span> 回首頁</a>
     </div>
 
@@ -459,21 +463,6 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     letter-spacing: 0.02em;
     color: var(--ink);
     text-decoration: none;
-  }
-  .brand .sq,
-  .brand .ci {
-    width: 12px;
-    height: 12px;
-    display: inline-block;
-  }
-  .brand .sq {
-    background: var(--primary);
-    border-radius: 3px;
-  }
-  .brand .ci {
-    background: var(--secondary);
-    border-radius: 50%;
-    margin-left: -6px;
   }
 
   /* hero */
