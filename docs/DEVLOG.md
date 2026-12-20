@@ -119,7 +119,7 @@
 - [x] 首頁、AI Portfolio 的頁首 logo 換成 H1（`src/components/BrandMark.astro`）；404 頁首原本就沒有圖形，不動（2026-12-20）
 - [x] `docs/brand/`：H1 與原本並排樣式 A 的 SVG＋幾何說明（2026-12-20）
 - [x] 本機 build 截圖確認：首頁、AI Portfolio 頁首；`dist/` 三頁都有 icon 連結（2026-12-20）
-- [ ] batu 併進 `main` 並部署
+- [x] batu 併進 `main`（`59f3389`）並部署 → release `20261220-152129-59f3389`。驗證：正式網域 `/favicon.svg`、`/favicon.ico`、`/apple-touch-icon.png` 都是 200 且 content-type 正確；首頁、AI Portfolio、404 都有 icon 連結，兩頁頁首是新圖形；next 的 `release.txt` 也是新 id。`/phobos` 頁面沒有自己的 icon 連結，瀏覽器會退回抓根目錄的 `/favicon.ico`，所以也會顯示新圖示（2026-12-20）
 
 ## ❓ 待決問題
 
